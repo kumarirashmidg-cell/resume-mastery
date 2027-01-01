@@ -2,29 +2,119 @@ const questions = {
   KT: [
     {
       id: 1,
-      question: "What is a closure?",
+      question: "Karnataka Tourism Overview",
       answer: [
-        "A closure is a function bundled with references to variables from its surrounding lexical scope.",
-        "It lets an inner function access those variables even after the outer function has returned.",
-        "Example:\nfunction makeCounter() {\n  let count = 0;\n  return () => ++count;\n}",
+        "I worked on the Karnataka Tourism website. It is a tourism portal where users can explore different tourist places, historical locations, attractions, events and travel experiences in Karnataka.",
+        "My main responsibility was building reusable UI components and dynamic pages. For example, instead of creating separate pages for every tourist destination, I implemented URL-driven dynamic pages, where the page content was fetched based on the URL slug.",
+        "I integrated GraphQL APIs to fetch the required data, such as destination details, images, descriptions and other content. I also worked on responsive layouts, navigation, reusable components and cross-browser compatibility, In initial phase of development,  I developed the frontend from scratch using Next.js, React.js, TypeScript and GraphQL.",
+        "Overall, my responsibility was to build a responsive, reusable and dynamic tourism website that could support different types of tourism content.",
       ],
     },
     {
       id: 2,
-      question: "What is the difference between let, const, and var?",
+      question: "Why did you use GraphQL instead of REST API?",
       answer: [
-        "let and const are block-scoped; var is function-scoped.",
-        "A let binding can be reassigned. A const binding cannot be reassigned, though referenced objects can still be mutated.",
-        "var declarations are hoisted and initialized to undefined; let and const remain in the temporal dead zone until declared.",
+        "We used GraphQL because the website had multiple content-driven pages, and different pages required different combinations of data.",
+        "For example, a destination page needed its name, description, images and attractions, whereas the homepage needed featured destinations, events and announcements.",
+        "With GraphQL, we could request only the fields required by a particular page instead of receiving a fixed response containing unnecessary data.",
+        "It also provided a single endpoint for different types of queries, which made frontend API integration more flexible.",
       ],
     },
     {
       id: 3,
-      question: "How does the event loop work?",
+      question: "Why did you choose Next.js instead of React.js?",
       answer: [
-        "JavaScript runs synchronous code on the call stack.",
-        "The host environment handles asynchronous operations and queues callbacks when they complete.",
-        "When the stack is clear, the event loop processes queued work. Promise callbacks (microtasks) run before the next task, such as a timer callback.",
+        "senior developer were chosen Next.js because Karnataka Tourism was a content-based website where SEO and page loading performance were important.",
+        "React.js is a library mainly used for building user interfaces, whereas Next.js is a framework built on top of React that provides additional features.",
+        "With Next.js, we got features like server-side rendering, static site generation, file-based routing and built-in image optimization.",
+        "Since the website had multiple destination pages, blogs and travel-related content, Next.js helped us manage dynamic routing and SEO more effectively.",
+        "We have also used React components and hooks within Next.js.",
+      ],
+    },
+    {
+      id: 4,
+      question: "How did you implement dynamic routing?",
+      answer: [
+        "We used Next.js dynamic routing to handle pages where the layout remained the same but the content was different.",
+        "For example, different destination pages like Coorg, Hampi and Mysuru followed a similar layout.",
+        "Instead of creating separate components for every destination, we used a dynamic route parameter.",
+        "We extracted the slug from the URL and passed it to the GraphQL query to fetch the corresponding destination details.",
+        "Based on the response, we displayed the appropriate title, description, images and other information.",
+        "/destinations/coorg - /destinations/hampi - /destinations/mysuru",
+        "Benifit is like -  We don't need to create separate pages for every destination. We can reuse the same component and display different content based on the URL.",
+      ],
+    },
+    {
+      id: 5,
+      question: "How did you integrate GraphQL with Next.js?",
+      answer: [
+        "We integrated GraphQL APIs to fetch dynamic content from the backend.",
+        "We defined queries based on the data required by different pages.",
+        "For example, on a destination details page, we needed information like destination name, description, images and attractions.",
+        "We passed the destination slug as a query variable to fetch the relevant data.",
+        "After receiving the response, we mapped the data into reusable React components and displayed it on the UI.",
+      ],
+    },
+    {
+      id: 6,
+      question: "How did you optimize the website's performance?",
+      answer: [
+        "While working on the Karnataka Tourism website, I focused on improving page loading time and reducing unnecessary resource usage.",
+        "We used the Next.js Image component to optimize images, specify proper dimensions and load images efficiently.",
+        "We used lazy loading for images and components that were not immediately visible on the screen.",
+        "We avoided unnecessary API calls by reusing already fetched data across components instead of requesting the same data multiple times.",
+        "Since we were using GraphQL, we fetched only the required fields instead of unnecessary data.",
+        "We also used reusable components and optimized the rendering to avoid unnecessary re-renders.",
+        "Overall, these optimizations helped improve the website's loading performance and user experience.",
+      ],
+    },
+    {
+      id: 7,
+      question:
+        "How did you handle SSR, SSG and ISR in Next.js in Karnataka tourism?",
+      answer: [
+        "In Next.js, we have different rendering strategies like SSR, SSG and ISR. We had choose them based on how frequently the page data changes.",
+        "SSR: The page is generated on the server for every request. I would use it when we need the latest data on every page visit.",
+        "SSG: The page is generated at build time. It is useful for pages where content doesn't change frequently, like destination details.",
+        "ISR: It works like static generation, but allows the page to update after a specific time without rebuilding the entire website.",
+        "For a tourism website like Karnataka Tourism, I were use SSG or ISR for pages like destinations, attractions and travel guides because their content doesn't change frequently.",
+        "For frequently changing information, like events or announcements, we were use SSR because the latest data is required on every request.",
+        "So, the rendering strategy depends on the type of content and how frequently it changes.",
+      ],
+    },
+    {
+      id: 8,
+      question: "How did you handle SEO in Next.js?",
+      answer: [
+        "Since it was a tourism website, SEO was important because we wanted destination and travel-related pages to be easily discoverable on Google.",
+        "We used Next.js metadata to manage page titles and descriptions.",
+        "We added proper headings and alt text to images.",
+        "We used server-side rendering or static generation where appropriate so that page content was available in the initial HTML.",
+      ],
+    },
+    {
+      id: 9,
+      question: "What is GraphQL?",
+      answer: [
+        "GraphQL is a query language for APIs. It allows the frontend to request only the data it needs from the backend.",
+        "For example, on a destination page, if I need the destination name, description and images, I can request all these fields in a single query.",
+        "This helps avoid unnecessary data fetching and gives more flexibility to the frontend.",
+      ],
+    },
+    {
+      id: 10,
+      question: "What are Queries and Mutations in GraphQL?",
+      answer: [
+        "Queries are used to fetch data from the backend, whereas mutations are used to create, update or delete data.",
+        "For example, fetching destination details is a query, and updating destination information from an admin panel is a mutation.",
+      ],
+    },
+    {
+      id: 11,
+      question: "What is a GraphQL Schema?",
+      answer: [
+        "A GraphQL schema defines the structure of the API. It specifies what data is available, what fields are included in each data type, and which queries and mutations are supported.",
+        "For example, a Destination type can define fields like ID, name, description and image. It acts as a contract between the frontend and backend.",
       ],
     },
   ],
@@ -451,294 +541,6 @@ const questions = {
         "A closure is a function bundled with references to variables from its surrounding lexical scope.",
         "It lets an inner function access those variables even after the outer function has returned.",
         "Example:\nfunction makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\n\nconst counter = makeCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2",
-      ],
-    },
-    {
-      id: 2,
-      question: "What is the difference between let, const, and var?",
-      answer: [
-        "let and const are block-scoped; var is function-scoped.",
-        "A let binding can be reassigned. A const binding cannot be reassigned, though referenced objects can still be mutated.",
-        "var declarations are hoisted and initialized to undefined; let and const remain in the temporal dead zone until declared.",
-      ],
-    },
-    {
-      id: 3,
-      question: "How does the event loop work?",
-      answer: [
-        "JavaScript runs synchronous code on the call stack.",
-        "The host environment handles asynchronous operations and queues callbacks when they complete.",
-        "When the stack is clear, the event loop processes queued work. Promise callbacks (microtasks) run before the next task, such as a timer callback.",
-      ],
-    },
-    {
-      id: 4,
-      question: "What is the difference between == and ===?",
-      answer: [
-        "== compares values after performing type conversion when needed.",
-        "=== compares both value and type without implicit type conversion.",
-        'Example:\nconsole.log(5 == "5");  // true\nconsole.log(5 === "5"); // false',
-      ],
-    },
-    {
-      id: 5,
-      question: "What is the difference between null and undefined?",
-      answer: [
-        "undefined means a variable has been declared but has not been assigned a value.",
-        "null represents an intentional absence of a value.",
-        "Example:\nlet a;\nlet b = null;\nconsole.log(a); // undefined\nconsole.log(b); // null",
-      ],
-    },
-    {
-      id: 6,
-      question: "What is hoisting in JavaScript?",
-      answer: [
-        "Hoisting is JavaScript's behavior of processing declarations before executing the code in their scope.",
-        "var declarations are initialized with undefined, while let and const remain in the temporal dead zone.",
-        "Function declarations can be called before their definition.",
-        "Example:\nconsole.log(a); // undefined\nvar a = 10;",
-      ],
-    },
-    {
-      id: 7,
-      question:
-        "What is the difference between function declaration and function expression?",
-      answer: [
-        "A function declaration defines a named function and is hoisted with its implementation.",
-        "A function expression assigns a function to a variable and cannot be used before the variable is initialized.",
-        'Example:\nfunction greet() {\n  return "Hello";\n}\n\nconst sayHi = function() {\n  return "Hi";\n};',
-      ],
-    },
-    {
-      id: 8,
-      question:
-        "What is the difference between arrow functions and regular functions?",
-      answer: [
-        "Arrow functions do not have their own this; they inherit it from the surrounding scope.",
-        "Regular functions have their own this depending on how they are called.",
-        "Arrow functions cannot be used as constructors with the new keyword.",
-        "Arrow functions also do not have their own arguments object.",
-      ],
-    },
-    {
-      id: 9,
-      question: "What is the this keyword in JavaScript?",
-      answer: [
-        "this refers to the object associated with the current function call.",
-        "In a regular object method, this usually refers to the object calling the method.",
-        "In an arrow function, this is inherited from its surrounding lexical scope.",
-        'Example:\nconst user = {\n  name: "Divya",\n  greet() {\n    console.log(this.name);\n  }\n};\nuser.greet(); // Divya',
-      ],
-    },
-    {
-      id: 10,
-      question: "What is the difference between call, apply, and bind?",
-      answer: [
-        "All three methods allow us to control the value of this inside a function.",
-        "call() invokes a function immediately and accepts arguments individually.",
-        "apply() invokes a function immediately and accepts arguments as an array.",
-        "bind() returns a new function with a fixed this value.",
-        'Example:\nfunction greet(city) {\n  console.log(this.name, city);\n}\n\nconst user = { name: "Divya" };\ngreet.call(user, "Patna");\ngreet.apply(user, ["Patna"]);\nconst fn = greet.bind(user, "Patna");\nfn();',
-      ],
-    },
-    {
-      id: 11,
-      question: "What is the difference between map(), filter(), and reduce()?",
-      answer: [
-        "map() transforms each element and returns a new array of the same length.",
-        "filter() returns a new array containing elements that satisfy a condition.",
-        "reduce() processes array elements and combines them into a single result.",
-        "Example:\nconst nums = [1, 2, 3, 4];\nnums.map(n => n * 2);      // [2, 4, 6, 8]\nnums.filter(n => n > 2);  // [3, 4]\nnums.reduce((a, b) => a + b, 0); // 10",
-      ],
-    },
-    {
-      id: 12,
-      question: "What is the difference between forEach() and map()?",
-      answer: [
-        "forEach() executes a callback for every array element but does not return a new array.",
-        "map() executes a callback and returns a new array containing the transformed values.",
-        "Use forEach() for side effects and map() when you need transformed data.",
-      ],
-    },
-    {
-      id: 13,
-      question: "What is the difference between slice() and splice()?",
-      answer: [
-        "slice() returns a portion of an array without modifying the original array.",
-        "splice() adds, removes, or replaces elements and modifies the original array.",
-        "Example:\nconst arr = [1, 2, 3, 4];\narr.slice(1, 3);  // [2, 3]\narr.splice(1, 2); // removes [2, 3]",
-      ],
-    },
-    {
-      id: 14,
-      question: "What is the difference between shallow copy and deep copy?",
-      answer: [
-        "A shallow copy creates a new outer object but keeps references to nested objects.",
-        "A deep copy creates independent copies of nested objects as well.",
-        'Example:\nconst original = { user: { name: "Divya" } };\nconst shallow = { ...original };\nshallow.user.name = "Rahul";\nconsole.log(original.user.name); // Rahul',
-      ],
-    },
-    {
-      id: 15,
-      question: "What is the difference between spread and rest operators?",
-      answer: [
-        "Both use the ... syntax, but their purpose is different.",
-        "Spread expands an iterable or object into individual elements or properties.",
-        "Rest collects multiple values into a single array or object.",
-        "Example:\nconst arr = [1, 2];\nconst copy = [...arr];\n\nfunction sum(...numbers) {\n  return numbers.reduce((a, b) => a + b, 0);\n}",
-      ],
-    },
-    {
-      id: 16,
-      question: "What is destructuring in JavaScript?",
-      answer: [
-        "Destructuring allows us to extract values from arrays or properties from objects into separate variables.",
-        "It makes code shorter and easier to read.",
-        'Example:\nconst user = { name: "Divya", age: 25 };\nconst { name, age } = user;\n\nconst numbers = [10, 20];\nconst [first, second] = numbers;',
-      ],
-    },
-    {
-      id: 17,
-      question: "What are Promises in JavaScript?",
-      answer: [
-        "A Promise represents the eventual result of an asynchronous operation.",
-        "It has three states: pending, fulfilled, and rejected.",
-        "We handle successful results using then() and errors using catch().",
-        "Example:\nfetch('/api/users')\n  .then(res => res.json())\n  .then(data => console.log(data))\n  .catch(err => console.log(err));",
-      ],
-    },
-    {
-      id: 18,
-      question:
-        "What is the difference between Promise.all(), Promise.allSettled(), and Promise.race()?",
-      answer: [
-        "Promise.all() resolves when all promises fulfill and rejects as soon as one rejects.",
-        "Promise.allSettled() waits for every promise to settle, whether fulfilled or rejected.",
-        "Promise.race() settles with the result of the first promise that settles.",
-        "Promise.any() fulfills with the first fulfilled promise and rejects if all promises reject.",
-      ],
-    },
-    {
-      id: 19,
-      question: "What is async/await in JavaScript?",
-      answer: [
-        "async/await is a cleaner way to write asynchronous code using Promises.",
-        "An async function always returns a Promise.",
-        "await pauses execution inside the async function until the Promise settles, without blocking the JavaScript thread.",
-        "We commonly use try/catch to handle errors.",
-        "Example:\nasync function getUsers() {\n  try {\n    const response = await fetch('/api/users');\n    const data = await response.json();\n    return data;\n  } catch (error) {\n    console.log(error);\n  }\n}",
-      ],
-    },
-    {
-      id: 20,
-      question:
-        "What is the difference between synchronous and asynchronous JavaScript?",
-      answer: [
-        "Synchronous code executes one operation at a time and waits for each operation to finish.",
-        "Asynchronous code allows operations like API calls and timers to complete without blocking the main JavaScript execution.",
-        "Example: fetch() is asynchronous, while a normal variable assignment is synchronous.",
-      ],
-    },
-    {
-      id: 21,
-      question: "What is debouncing in JavaScript?",
-      answer: [
-        "Debouncing delays function execution until a specified time has passed without another call.",
-        "If the function is called again before the delay ends, the previous timer is reset.",
-        "It is commonly used in search inputs to avoid making API calls on every keystroke.",
-        "Example:\nfunction debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}",
-      ],
-    },
-    {
-      id: 22,
-      question: "What is throttling in JavaScript?",
-      answer: [
-        "Throttling limits how frequently a function can execute within a specific time interval.",
-        "Even if the event occurs many times, the function executes at most once per interval.",
-        "It is useful for scroll, resize, and mouse movement events.",
-        "Example:\nfunction throttle(fn, delay) {\n  let lastCall = 0;\n  return (...args) => {\n    const now = Date.now();\n    if (now - lastCall >= delay) {\n      lastCall = now;\n      fn(...args);\n    }\n  };\n}",
-      ],
-    },
-    {
-      id: 23,
-      question: "What is event delegation in JavaScript?",
-      answer: [
-        "Event delegation means attaching one event listener to a parent element instead of adding listeners to every child.",
-        "It works because events like click bubble from child elements to their ancestors.",
-        "We can use event.target to identify which child triggered the event.",
-        "It is useful for dynamically created elements and reducing event listeners.",
-      ],
-    },
-    {
-      id: 24,
-      question: "What is event bubbling and event capturing?",
-      answer: [
-        "Event capturing is when an event travels from the document down to the target element.",
-        "Event bubbling is when an event travels from the target element back up through its ancestors.",
-        "By default, most event listeners use the bubbling phase.",
-        "We can enable capturing using addEventListener('click', handler, true).",
-      ],
-    },
-    {
-      id: 25,
-      question:
-        "What is the difference between localStorage, sessionStorage, and cookies?",
-      answer: [
-        "localStorage stores data without an automatic expiration and keeps it across browser sessions.",
-        "sessionStorage stores data for the current browser tab session.",
-        "Cookies can have expiration dates and are automatically sent with matching HTTP requests.",
-        "localStorage and sessionStorage store string values, so objects need JSON.stringify() and JSON.parse().",
-      ],
-    },
-    {
-      id: 26,
-      question: "What are prototypes and prototypal inheritance?",
-      answer: [
-        "Every JavaScript object has an internal prototype link to another object or null.",
-        "When we access a property that does not exist on an object, JavaScript searches its prototype chain.",
-        "This allows objects to share properties and methods through inheritance.",
-        'Example:\nconst user = {\n  greet() {\n    return "Hello";\n  }\n};\n\nconst admin = Object.create(user);\nconsole.log(admin.greet()); // Hello',
-      ],
-    },
-    {
-      id: 27,
-      question:
-        "What is the difference between primitive and reference data types?",
-      answer: [
-        "Primitive types include string, number, boolean, undefined, null, bigint, and symbol.",
-        "Primitive values are copied by value.",
-        "Objects, arrays, and functions are reference types. Assigning them copies the reference, not the object itself.",
-        'Example:\nconst a = { name: "Divya" };\nconst b = a;\nb.name = "Rahul";\nconsole.log(a.name); // Rahul',
-      ],
-    },
-    {
-      id: 28,
-      question: "What is the difference between Set and Map?",
-      answer: [
-        "Set stores unique values and automatically removes duplicates.",
-        "Map stores key-value pairs, where keys can be of any data type.",
-        "Set is useful for removing duplicate values, while Map is useful for storing and accessing data using keys.",
-        'Example:\nconst unique = new Set([1, 2, 2, 3]);\nconst userMap = new Map();\nuserMap.set("name", "Divya");',
-      ],
-    },
-    {
-      id: 29,
-      question: "What is optional chaining and nullish coalescing?",
-      answer: [
-        "Optional chaining (?.) safely accesses nested properties without throwing an error when an intermediate value is null or undefined.",
-        "Nullish coalescing (??) provides a default value only when the left side is null or undefined.",
-        "Example:\nconst user = { profile: null };\nconsole.log(user.profile?.name); // undefined\nconsole.log(user.age ?? 25); // 25",
-      ],
-    },
-    {
-      id: 30,
-      question:
-        "What is the difference between JSON.stringify() and JSON.parse()?",
-      answer: [
-        "JSON.stringify() converts a JavaScript value into a JSON string.",
-        "JSON.parse() converts a valid JSON string back into a JavaScript value.",
-        "They are commonly used when storing objects in localStorage or exchanging data with APIs.",
-        'Example:\nconst user = { name: "Divya" };\nconst str = JSON.stringify(user);\nconst obj = JSON.parse(str);',
       ],
     },
   ],
