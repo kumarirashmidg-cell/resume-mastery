@@ -5,24 +5,20 @@ import SubjectTabs from "./components/SubjectTabs.jsx";
 import questions from "./data/questions.js";
 
 const subjects = Object.keys(questions);
-const tabRows = Math.ceil(subjects.length / 5);
 
 function App() {
   const [selectedSubject, setSelectedSubject] = useState(subjects[0]);
   const [selectedQuestion, setSelectedQuestion] = useState(null);
+  const [areTabsOpen, setAreTabsOpen] = useState(false);
 
   function handleSubjectChange(subject) {
     setSelectedSubject(subject);
     setSelectedQuestion(null);
+    setAreTabsOpen(false);
   }
 
   return (
-    <main
-      style={{
-        "--tabbar-space": `${tabRows * 42 + 24}px`,
-      }}
-      className="mx-auto min-h-screen w-full max-w-3xl px-1 pt-0 pb-[var(--tabbar-space)]"
-    >
+    <main className="mx-auto min-h-screen w-full max-w-3xl px-1 pt-0 pb-16">
       <section className="mt-4" aria-label={`${selectedSubject} questions`}>
         <QuestionList
           questions={questions[selectedSubject]}
@@ -34,6 +30,9 @@ function App() {
         subjects={subjects}
         selectedSubject={selectedSubject}
         onSelectSubject={handleSubjectChange}
+        isOpen={areTabsOpen}
+        onOpen={() => setAreTabsOpen(true)}
+        onClose={() => setAreTabsOpen(false)}
       />
       {selectedQuestion && (
         <AnswerModal

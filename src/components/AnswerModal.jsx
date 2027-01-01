@@ -13,13 +13,25 @@ function AnswerModal({ question, onClose }) {
         >
           {question.question}
         </h2>
-        <ul className="min-h-0 flex-1 list-disc space-y-1 overflow-y-auto pl-5 text-md leading-6 text-white font-normal">
-          {question.answer.map((point, index) => (
-            <li key={`${question.id}-${index}`} className="whitespace-pre-wrap">
-              {point}
-            </li>
-          ))}
-        </ul>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <ul className="list-disc space-y-1 pl-5 text-md leading-6 text-white font-normal">
+            {question.answer.map((point, index) => (
+              <li
+                key={`${question.id}-${index}`}
+                className="whitespace-pre-wrap"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-4 w-full shrink-0 rounded-md border border-gray-100 bg-zinc-800 px-4 py-2.5"
+          >
+            Close
+          </button>
+        </div>
         <button
           type="button"
           onClick={onClose}
