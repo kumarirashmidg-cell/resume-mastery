@@ -17,11 +17,8 @@ function App() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-3xl px-3 py-5 sm:px-5 sm:py-8">
       <header className="mb-5">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">
-          Interview preparation
-        </p>
         <h1 className="mt-1 text-lg font-semibold text-zinc-100">
-          Practice questions
+          Resume Mastery
         </h1>
       </header>
 
