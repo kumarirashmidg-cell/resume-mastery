@@ -13,7 +13,7 @@ function AnswerModal({ question, onClose }) {
         >
           {question.question}
         </h2>
-        <ul className="min-h-0 flex-1 list-disc space-y-3 overflow-y-auto pl-5 text-md leading-6 text-white font-normal">
+        <ul className="min-h-0 flex-1 list-disc space-y-1 overflow-y-auto pl-5 text-md leading-6 text-white font-normal">
           {question.answer.map((point, index) => (
             <li key={`${question.id}-${index}`} className="whitespace-pre-wrap">
               {point}
