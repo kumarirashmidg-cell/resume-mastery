@@ -15,7 +15,7 @@ function SubjectTabs({
         type="button"
         aria-pressed={isSelected}
         onClick={() => onSelectSubject(subject)}
-        className={`w-full min-w-0 rounded-md px-1 py-1 text-center text-md font-semibold leading-tight sm:px-2 ${
+        className={`min-h-10 w-full min-w-0 rounded-md px-1 py-1 text-center text-md font-semibold leading-tight sm:px-2 ${
           isSelected ? "bg-blue-600 text-white" : "text-white"
         }`}
       >
@@ -36,7 +36,7 @@ function SubjectTabs({
         >
           <nav
             aria-label="Interview subjects"
-            className="grid grid-cols-5 gap-1"
+            className="grid grid-cols-4 gap-1"
           >
             {tabButtons}
           </nav>
