@@ -9,9 +9,9 @@ function QuestionCard({ question, number, isOpen, onToggle }) {
           aria-expanded={isOpen}
           aria-controls={answerId}
           onClick={onToggle}
-          className="flex w-full items-center gap-3 px-3 py-3 text-left text-sm hover:bg-zinc-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+          className="flex w-full items-center gap-3 px-1 py-3 text-left text-base font-semibold hover:bg-zinc-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
         >
-          <span className="w-5 shrink-0 text-right text-xs tabular-nums text-zinc-500">
+          <span className="w-2 shrink-0 text-right text-base tabular-nums text-zinc-500">
             {String(number).padStart(2, "0")}
           </span>
           <span className="min-w-0 flex-1 text-zinc-200">{question.question}</span>
@@ -28,7 +28,7 @@ function QuestionCard({ question, number, isOpen, onToggle }) {
       {isOpen && (
         <div
           id={answerId}
-          className="whitespace-pre-wrap px-3 pb-3 pl-11 text-[13px] leading-6 text-zinc-400"
+          className="whitespace-pre-wrap px-2 pb-3 pl- text-base leading-6 text-zinc-400"
         >
           {question.answer}
         </div>

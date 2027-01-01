@@ -15,19 +15,7 @@ function App() {
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-3xl px-3 py-5 sm:px-5 sm:py-8">
-      <header className="mb-5">
-        <h1 className="mt-1 text-lg font-semibold text-zinc-100">
-          Resume Mastery
-        </h1>
-      </header>
-
-      <SubjectTabs
-        subjects={subjects}
-        selectedSubject={selectedSubject}
-        onSelectSubject={handleSubjectChange}
-      />
-
+    <main className="mx-auto min-h-screen w-full max-w-3xl px-1 pt-0 pb-5">
       <section className="mt-4" aria-label={`${selectedSubject} questions`}>
         <QuestionList
           questions={questions[selectedSubject]}
@@ -37,6 +25,12 @@ function App() {
           }
         />
       </section>
+
+      <SubjectTabs
+        subjects={subjects}
+        selectedSubject={selectedSubject}
+        onSelectSubject={handleSubjectChange}
+      />
     </main>
   );
 }
