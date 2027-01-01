@@ -53,13 +53,13 @@ function SubjectTabs({
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white bg-zinc-950/95 px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+0.375rem)] backdrop-blur">
+    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-gray-700 w-full bg-zinc-950/95 pb-[calc(env(safe-area-inset-bottom)+0.375rem)] backdrop-blur">
       <button
         type="button"
         aria-expanded={false}
         aria-controls="subject-tabs-panel"
         onClick={onOpen}
-        className="mx-auto block rounded-md bg-zinc-800 px-5 py-1.5 text-sm font-semibold text-white hover:bg-zinc-700"
+        className="mx-auto w-full rounded-md bg-zinc-800 px-5 py-2 text-sm font-semibold text-white hover:bg-zinc-700"
       >
         All Tabs
       </button>
