@@ -14,7 +14,7 @@ function SubjectTabs({ subjects, selectedSubject, onSelectSubject }) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelectSubject(subject)}
-              className={`w-full min-w-0 rounded-md px-1 py-1 text-center text-lg font-semibold leading-tight sm:px-2 sm:text-md ${
+              className={`w-full min-w-0 rounded-md px-1 py-1 text-center text-md font-semibold leading-tight sm:px-2  ${
                 isSelected
                   ? "bg-blue-600 text-white"
                   : "text-white"
