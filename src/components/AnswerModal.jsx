@@ -1,4 +1,9 @@
 function AnswerModal({ question, onClose }) {
+  function getAnswerContent(point) {
+    if (typeof point === "string") return point;
+    return point?.content ?? point?.text ?? point?.value ?? "";
+  }
+
   return (
     <div
       role="dialog"
@@ -20,7 +25,13 @@ function AnswerModal({ question, onClose }) {
                 key={`${question.id}-${index}`}
                 className="whitespace-pre-wrap"
               >
-                {point}
+                {typeof point === "object" && point?.type === "code" ? (
+                  <pre className="my-1 w-fit max-w-full overflow-x-auto rounded-lg border border-zinc-600 bg-zinc-900 px-3 py-2 text-xs leading-5 text-zinc-100">
+                    {getAnswerContent(point)}
+                  </pre>
+                ) : (
+                  getAnswerContent(point)
+                )}
               </li>
             ))}
           </ul>
